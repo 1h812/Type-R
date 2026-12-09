@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Type R</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="cars.css">
+    <script src="sketch.js" defer></script>
+  </head>
+  <body>
+    <main class="scene" aria-label="A drag strip beneath a bright blue sky">
+      <div class="sky">
+        <div class="sun" aria-hidden="true"></div>
+        <div class="cloud cloud-one" aria-hidden="true"></div>
+        <div class="cloud cloud-two" aria-hidden="true"></div>
+        <div class="hills" aria-hidden="true"></div>
+        <div class="birds" aria-hidden="true">
+          <svg class="crow crow-one" viewBox="0 0 64 32">
+            <path class="crow-wing" d="M28 15C21 9 14 4 2 3 8 11 16 15 28 17Z"/>
+            <path class="crow-wing" d="M28 17C20 23 13 28 2 29 8 21 16 17 28 15Z"/>
+            <path d="M7 10 17 14c7-3 15-3 22 0l12 2-12 2c-8 3-16 3-23 0L7 23l4-7Z"/>
+          </svg>
+          <svg class="crow crow-two" viewBox="0 0 64 32">
+            <path class="crow-wing" d="M28 15C21 9 14 4 2 3 8 11 16 15 28 17Z"/>
+            <path class="crow-wing" d="M28 17C20 23 13 28 2 29 8 21 16 17 28 15Z"/>
+            <path d="M7 10 17 14c7-3 15-3 22 0l12 2-12 2c-8 3-16 3-23 0L7 23l4-7Z"/>
+          </svg>
+          <svg class="crow crow-three" viewBox="0 0 64 32">
+            <path class="crow-wing" d="M28 15C21 9 14 4 2 3 8 11 16 15 28 17Z"/>
+            <path class="crow-wing" d="M28 17C20 23 13 28 2 29 8 21 16 17 28 15Z"/>
+            <path d="M7 10 17 14c7-3 15-3 22 0l12 2-12 2c-8 3-16 3-23 0L7 23l4-7Z"/>
+          </svg>
+        </div>
+      </div>
+      <div class="roadside" aria-hidden="true"></div>
+      <div class="road" aria-hidden="true">
+        <div class="center-line"></div>
+      </div>
+      <div class="barriers" aria-hidden="true">
+        <div class="barrier barrier-left"></div>
+        <div class="barrier barrier-right"></div>
+      </div>
+      <div class="finish-flag" aria-hidden="true">
+        <div class="flag-pole"></div>
+        <div class="flag-cloth"></div>
+      </div>
+      <section class="race-ui" aria-label="Typing drag race">
+        <div class="scoreboard">
+          <div class="racer-card player-racer">
+            <div class="racer-heading"><span>YOU · RED</span><span id="player-count">0 / 100</span></div>
+            <div class="progress-track" id="player-progress" role="progressbar" aria-label="Your race progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <span></span>
+            </div>
+          </div>
+          <div class="racer-card computer-racer">
+            <div class="racer-heading"><span>COMPUTER · BLUE</span><span id="computer-count">0 / 100</span></div>
+            <div class="progress-track" id="computer-progress" role="progressbar" aria-label="Computer race progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <span></span>
+            </div>
+          </div>
+        </div>
+        <div class="typing-panel">
+          <div class="level-indicator" id="level-indicator">LEVEL 1 / 3</div>
+          <button class="start-button" id="start-button" type="button">Start race</button>
+          <label id="word-instruction" for="word-input">TYPE THE WORD</label>
+          <div class="target-word" id="target-word" aria-live="polite">READY</div>
+          <input id="word-input" type="text" maxlength="12" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type the displayed word" disabled>
+          <div class="typing-details">
+            <span id="letter-progress">0 / 0 letters</span>
+            <span id="speed-readout">SPEED 0</span>
+          </div>
+          <p id="game-status" role="status">Type each word to accelerate. First to finish all the words wins.</p>
+          <button class="restart-button" id="restart-button" type="button" hidden>Race again</button>
+        </div>
+      </section>
+      <div class="car player-car" id="player-car" role="img" aria-label="Your red car">
+        <div class="car-shadow"></div>
+        <div class="spoiler"></div>
+        <div class="exhaust-smoke" aria-hidden="true"></div>
+        <div class="car-shell">
+          <div class="rear-window"></div>
+          <div class="taillight taillight-left"></div>
+          <div class="taillight taillight-right"></div>
+          <div class="race-number">27</div>
+          <div class="bumper"></div>
+          <div class="exhausts"></div>
+        </div>
+      </div>
+      <div class="virtual-keyboard" id="virtual-keyboard" role="img" aria-label="Keyboard guide; the next letter is highlighted">
+        <div class="keyboard-row">
+          <span class="keyboard-key" data-key="q">Q</span><span class="keyboard-key" data-key="w">W</span><span class="keyboard-key" data-key="e">E</span><span class="keyboard-key" data-key="r">R</span><span class="keyboard-key" data-key="t">T</span><span class="keyboard-key" data-key="y">Y</span><span class="keyboard-key" data-key="u">U</span><span class="keyboard-key" data-key="i">I</span><span class="keyboard-key" data-key="o">O</span><span class="keyboard-key" data-key="p">P</span>
+        </div>
+        <div class="keyboard-row">
+          <span class="keyboard-key" data-key="a">A</span><span class="keyboard-key" data-key="s">S</span><span class="keyboard-key" data-key="d">D</span><span class="keyboard-key" data-key="f">F</span><span class="keyboard-key" data-key="g">G</span><span class="keyboard-key" data-key="h">H</span><span class="keyboard-key" data-key="j">J</span><span class="keyboard-key" data-key="k">K</span><span class="keyboard-key" data-key="l">L</span>
+        </div>
+        <div class="keyboard-row">
+          <span class="keyboard-key" data-key="z">Z</span><span class="keyboard-key" data-key="x">X</span><span class="keyboard-key" data-key="c">C</span><span class="keyboard-key" data-key="v">V</span><span class="keyboard-key" data-key="b">B</span><span class="keyboard-key" data-key="n">N</span><span class="keyboard-key" data-key="m">M</span>
+        </div>
+      </div>
+      <div class="car rival-car" id="computer-car">
+        <div class="rival-bubble" id="rival-bubble" role="status" aria-live="polite" hidden></div>
+        <div class="car-shadow"></div>
+        <div class="spoiler"></div>
+        <div class="exhaust-smoke" aria-hidden="true"></div>
+        <div class="car-shell">
+          <div class="rear-window"></div>
+          <div class="taillight taillight-left"></div>
+          <div class="taillight taillight-right"></div>
+          <div class="race-number">18</div>
+          <div class="bumper"></div>
+          <div class="exhausts"></div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

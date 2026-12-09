@@ -1,0 +1,266 @@
+.car {
+  --paint: #e8443f;
+  --shade: #a9232a;
+  --accent: #f5f2e9;
+  position: absolute;
+  z-index: 4;
+  bottom: 16%;
+  width: clamp(86px, 12vw, 160px);
+  aspect-ratio: 0.82;
+  filter: drop-shadow(0 8px 7px rgba(0, 0, 0, 0.35));
+  transform: translateX(-50%) scale(var(--car-scale, 1));
+  transform-origin: center bottom;
+  transition: bottom 450ms ease, left 450ms ease, transform 450ms ease;
+}
+
+.player-car {
+  left: 39%;
+}
+
+.rival-car {
+  --paint: #348bd2;
+  --shade: #1d5795;
+  --accent: #ffd35a;
+  left: 61%;
+}
+
+.rival-bubble {
+  position: absolute;
+  z-index: 2;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  width: max-content;
+  max-width: 180px;
+  padding: 7px 10px;
+  border: 1px solid rgba(20, 32, 44, 0.18);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.24);
+  color: #202a32;
+  font: 800 12px/1.2 system-ui, sans-serif;
+  text-align: center;
+  transform: translateX(-50%) scale(var(--car-inverse-scale, 1));
+  transform-origin: center bottom;
+}
+
+.rival-bubble::after {
+  position: absolute;
+  right: 18px;
+  bottom: -6px;
+  width: 10px;
+  height: 10px;
+  background: #fff;
+  content: "";
+  transform: rotate(45deg);
+}
+
+.rival-bubble[hidden] {
+  display: none;
+}
+
+.car-shadow {
+  position: absolute;
+  right: 12%;
+  bottom: 0;
+  left: 12%;
+  height: 8%;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.62);
+  filter: blur(7px);
+  transform: scaleY(0.55);
+}
+
+.car::before,
+.car::after {
+  position: absolute;
+  z-index: -1;
+  top: 39%;
+  width: 15%;
+  height: 45%;
+  border-radius: 5px;
+  background: #17191c;
+  content: "";
+}
+
+.car::before {
+  left: 5%;
+}
+
+.car::after {
+  right: 5%;
+}
+
+.spoiler {
+  position: absolute;
+  top: 20%;
+  left: 19%;
+  width: 62%;
+  height: 7%;
+  border: 3px solid var(--shade);
+  border-bottom-width: 5px;
+  border-radius: 4px;
+  background: var(--paint);
+}
+
+.spoiler::before,
+.spoiler::after {
+  position: absolute;
+  top: 100%;
+  width: 5px;
+  height: 11px;
+  background: var(--shade);
+  content: "";
+}
+
+.spoiler::before {
+  left: 20%;
+}
+
+.spoiler::after {
+  right: 20%;
+}
+
+.car-shell {
+  position: absolute;
+  inset: 25% 10% 3%;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  border-radius: 23% 23% 12% 12% / 18% 18% 8% 8%;
+  background:
+    linear-gradient(90deg, transparent 34%, var(--accent) 34% 38%, transparent 38% 62%, var(--accent) 62% 66%, transparent 66%),
+    linear-gradient(90deg, var(--shade), var(--paint) 23% 77%, var(--shade));
+  clip-path: polygon(18% 0, 82% 0, 100% 30%, 94% 100%, 6% 100%, 0 30%);
+}
+
+.rear-window {
+  position: absolute;
+  top: 7%;
+  left: 22%;
+  width: 56%;
+  height: 34%;
+  border: 3px solid rgba(255, 255, 255, 0.24);
+  border-radius: 22% 22% 8% 8%;
+  background: linear-gradient(145deg, #293e50, #101a25);
+  clip-path: polygon(17% 0, 83% 0, 100% 100%, 0 100%);
+}
+
+.taillight {
+  position: absolute;
+  top: 52%;
+  width: 21%;
+  height: 11%;
+  border: 2px solid #ffaaa0;
+  border-radius: 5px;
+  background: #ff453e;
+  box-shadow: 0 0 12px rgba(255, 55, 45, 0.75);
+}
+
+.taillight-left {
+  left: 9%;
+}
+
+.taillight-right {
+  right: 9%;
+}
+
+.race-number {
+  position: absolute;
+  top: 70%;
+  left: 50%;
+  padding: 1px 5px;
+  border-radius: 2px;
+  background: rgba(245, 245, 238, 0.92);
+  color: #24292d;
+  font-size: clamp(7px, 0.8vw, 11px);
+  font-weight: 900;
+  line-height: 1.2;
+  transform: translateX(-50%);
+}
+
+.bumper {
+  position: absolute;
+  right: 12%;
+  bottom: 9%;
+  left: 12%;
+  height: 10%;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  background: linear-gradient(180deg, var(--paint), var(--shade));
+}
+
+.exhausts {
+  position: absolute;
+  right: 21%;
+  bottom: 3%;
+  left: 21%;
+  height: 6%;
+  background:
+    radial-gradient(ellipse at 12% 50%, #181b1e 0 42%, #9da2a5 46% 65%, transparent 69%),
+    radial-gradient(ellipse at 88% 50%, #181b1e 0 42%, #9da2a5 46% 65%, transparent 69%);
+}
+
+.exhaust-smoke {
+  position: absolute;
+  z-index: -1;
+  right: 34%;
+  bottom: -3%;
+  left: 34%;
+  height: 12%;
+  pointer-events: none;
+}
+
+.exhaust-smoke::before,
+.exhaust-smoke::after {
+  position: absolute;
+  bottom: 0;
+  width: 44%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(223, 229, 232, 0.82), rgba(174, 184, 190, 0.45) 45%, transparent 72%);
+  content: "";
+  opacity: 0;
+}
+
+.exhaust-smoke::before {
+  left: 3%;
+}
+
+.exhaust-smoke::after {
+  right: 3%;
+}
+
+.car.is-accelerating .exhaust-smoke::before,
+.car.is-accelerating .exhaust-smoke::after {
+  animation: exhaust-smoke 0.9s ease-out infinite;
+}
+
+.car.is-accelerating .exhaust-smoke::after {
+  animation-delay: -0.45s;
+}
+
+@keyframes exhaust-smoke {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.45);
+  }
+
+  25% {
+    opacity: 0.72;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-3px, 24px) scale(1.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .car.is-accelerating .exhaust-smoke::before,
+  .car.is-accelerating .exhaust-smoke::after {
+    animation: none;
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+
+}
+
