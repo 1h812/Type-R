@@ -11,7 +11,12 @@ body {
   overflow: hidden;
 }
 
+html {
+  height: 100dvh;
+}
+
 body {
+  height: 100dvh;
   background: #8bd3f4;
   font-family: system-ui, sans-serif;
 }
@@ -20,6 +25,7 @@ body {
   position: relative;
   width: 100%;
   height: 100%;
+  height: 100dvh;
   min-height: 320px;
   overflow: hidden;
   isolation: isolate;
@@ -623,6 +629,107 @@ body {
 
   .roadside {
     top: 45%;
+  }
+}
+
+@media (max-width: 700px), (pointer: coarse) {
+  .scene {
+    height: var(--app-height, 100dvh);
+  }
+
+  .race-ui {
+    top: max(6px, env(safe-area-inset-top));
+    width: calc(100% - 16px);
+  }
+
+  .scoreboard {
+    gap: 5px;
+  }
+
+  .racer-card {
+    padding: 6px 7px;
+  }
+
+  .racer-heading {
+    margin-bottom: 4px;
+    font-size: 9px;
+  }
+
+  .typing-panel {
+    padding: 7px 10px 6px;
+  }
+
+  .target-word {
+    min-height: 36px;
+    font-size: clamp(24px, 8vw, 34px);
+  }
+
+  #word-input {
+    width: min(280px, 88%);
+    height: 42px;
+    font-size: 16px;
+  }
+
+  .start-button {
+    min-height: 42px;
+  }
+
+  .restart-button {
+    min-height: 38px;
+  }
+
+  .virtual-keyboard {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) and (orientation: portrait) {
+  .race-ui {
+    gap: 5px;
+  }
+
+  .typing-panel {
+    max-height: calc(var(--app-height, 100dvh) - 105px);
+  }
+
+  .typing-details {
+    margin-top: 4px;
+  }
+
+  #game-status {
+    max-width: 310px;
+    margin-right: auto;
+    margin-left: auto;
+    font-size: 10px;
+  }
+
+  .car {
+    bottom: 10%;
+    width: clamp(72px, 24vw, 110px);
+  }
+
+  .player-car {
+    left: 32%;
+  }
+
+  .rival-car {
+    left: 68%;
+  }
+
+  .roadside {
+    top: 43%;
+  }
+
+  .road {
+    top: 43%;
+  }
+
+  .barriers {
+    top: 43%;
+  }
+
+  .finish-flag {
+    top: 36%;
   }
 }
 
