@@ -35,6 +35,19 @@ if (!scene) {
   throw new Error("The game scene is missing.");
 }
 
+function updateMobileViewport() {
+  const viewport = window.visualViewport;
+  const height = viewport ? Math.round(viewport.height) : window.innerHeight;
+  document.documentElement.style.setProperty("--app-height", `${height}px`);
+}
+
+updateMobileViewport();
+window.addEventListener("resize", updateMobileViewport);
+if (window.visualViewport) {
+  window.visualViewport.addEventListener("resize", updateMobileViewport);
+  window.visualViewport.addEventListener("scroll", updateMobileViewport);
+}
+
 function updateTimeOfDay() {
   const nightPreview = new URLSearchParams(window.location.search).get("preview") === "night"
     || window.location.hash === "#night";
